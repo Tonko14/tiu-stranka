@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="sk">
 <head>
@@ -35,6 +36,19 @@
         a {
             color: red;
         }
+
+        input {
+            padding: 10px;
+            width: 150px;
+        }
+
+        button {
+            padding: 10px;
+            background-color: red;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
     </style>
 </head>
 
@@ -62,10 +76,60 @@
             Viac informácií na Wikipédii
         </a>
 
+        <h2>Aký objem motora má tvoja Jawa?</h2>
+
+        <p>Zadaj objem motora v cm³:</p>
+
+        <input type="number" id="objem" placeholder="Napr. 50">
+
+        <button onclick="skontroluj()">Odoslať</button>
+
+        <p id="vysledok"></p>
+
     </div>
 
     <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.autobazar.eu%2Fpics%2F2998%2F9993591_3%2Fjawa-pionier.jpg%3Fptime%3D1543368078&f=1&nofb=1"
          alt="Jawa 50 Pionier">
+
+    <script>
+
+        function skontroluj() {
+
+            let objem = document.getElementById("objem").value;
+
+            if (objem == 50) {
+                document.getElementById("vysledok").innerHTML =
+                "Máš klasickú Jawu 50 Pionier!";
+            }
+
+            else if (objem == 60) {
+                document.getElementById("vysledok").innerHTML =
+                "Máš upravenú Jawu 60-tku!";
+            }
+
+            else if (objem == 70) {
+                document.getElementById("vysledok").innerHTML =
+                "To už je poriadne upravená Jawa!";
+            }
+
+            else if (objem == "") {
+                document.getElementById("vysledok").innerHTML =
+                "Najprv zadaj objem motora!";
+            }
+
+            else if (objem < 50) {
+                document.getElementById("vysledok").innerHTML =
+                "Kup si radšej bicykel✌️";
+            }
+
+            else {
+                document.getElementById("vysledok").innerHTML =
+                "Zaujímavý objem motora! Máš špeciálne upravenú Jawu.";
+            }
+
+        }
+
+    </script>
 
 </body>
 </html>
