@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="sk">
 <head>
@@ -31,6 +30,7 @@
 
         img {
             width: 500px;
+            max-width: 100%;
         }
 
         a {
@@ -43,20 +43,26 @@
         }
 
         button {
-            padding: 10px;
+            padding: 10px 15px;
             background-color: red;
             color: white;
             border: none;
             cursor: pointer;
+            font-weight: bold;
+        }
+
+        .zmeneny-vzhlad {
+            background-color: #ffcccc !important;
+            border: 2px dashed red;
         }
     </style>
 </head>
 
 <body>
 
-    <h1>Jawa 50 Pionier</h1>
+    <h1 id="nadpis">Jawa 50 Pionier</h1>
 
-    <div class="box">
+    <div class="box" id="mojBox">
 
         <p>
             Jawa 50 Pionier je známy československý motocykel.
@@ -72,7 +78,7 @@
             <li>Spotreba: približne 2 l/100 km</li>
         </ul>
 
-        <a href="https://sk.wikipedia.org/wiki/Jawa_Pionier">
+        <a href="https://sk.wikipedia.org/wiki/Jawa_Pionier" target="_blank">
             Viac informácií na Wikipédii
         </a>
 
@@ -82,9 +88,14 @@
 
         <input type="number" id="objem" placeholder="Napr. 50">
 
-        <button onclick="skontroluj()">Odoslať</button>
+        <button id="mojeTlacidlo">Odoslať</button>
 
         <p id="vysledok"></p>
+
+        <!-- Nová klikačka / počítadlo na motorkárske kilometre -->
+        <h2 style="margin-top: 30px;">Testovacia jazda</h2>
+        <button id="klikacieTlacidlo">Pridať kilometer 🏍️</button>
+        <p id="pocitadloVysledok" style="margin-top: 10px; font-weight: bold;"></p>
 
     </div>
 
@@ -92,45 +103,57 @@
          alt="Jawa 50 Pionier">
 
     <script>
+        // Pôvodný skript na overenie objemu
+        const tlacidlo = document.querySelector("#mojeTlacidlo");
+        const box = document.querySelector("#mojBox");
+        const nadpis = document.querySelector("#nadpis");
+        const vysledok = document.querySelector("#vysledok");
+        const inputObjem = document.querySelector("#objem");
 
-        function skontroluj() {
+        tlacidlo.addEventListener("click", function() {
+            let objem = inputObjem.value;
 
-            let objem = document.getElementById("objem").value;
+            box.classList.toggle("zmeneny-vzhlad");
 
             if (objem == 50) {
-                document.getElementById("vysledok").innerHTML =
-                "Máš klasickú Jawu 50 Pionier!";
+                vysledok.innerHTML = "Máš klasickú Jawu 50 Pionier!";
+            } else if (objem == 60) {
+                vysledok.innerHTML = "Máš upravenú Jawu 60-tku!";
+            } else if (objem == 70) {
+                vysledok.innerHTML = "To už je poriadne upravená Jawa!";
+            } else if (objem == "") {
+                vysledok.innerHTML = "Najprv zadaj objem motora!";
+            } else if (objem < 50) {
+                vysledok.innerHTML = "Kup si radšej bicykel✌️";
+            } else {
+                vysledok.innerHTML = "Zaujímavý objem motora! Máš špeciálne upravenú Jawu.";
             }
 
-            else if (objem == 60) {
-                document.getElementById("vysledok").innerHTML =
-                "Máš upravenú Jawu 60-tku!";
+            nadpis.textContent = "Jawa 50 Pionier - Overenie objemu";
+        });
+
+        // Nový skript: Klikačka, ktorá počíta a rozhoduje
+        let pocetKm = 0;
+        const klikTlacidlo = document.querySelector("#klikacieTlacidlo");
+        const pocitadloVysledok = document.querySelector("#pocitadloVysledok");
+
+        klikTlacidlo.addEventListener("click", function() {
+            pocetKm++; // pripočíta 1 kilometer
+
+            if (pocetKm === 1) {
+                pocitadloVysledok.textContent = "Prešiel si 1 km. Motor sa zohrieva!";
+            } else if (pocetKm === 5) {
+                pocitadloVysledok.textContent = "🔥 5 km! Ideš ako drak!";
+            } else if (pocetKm === 10) {
+                pocitadloVysledok.textContent = "🏆 10 km! Úspešne si spravil plnú spanilú jazdu na Pionieri!";
+                box.classList.toggle("zmeneny-vzhlad"); // zmeni vzhľad stránky pri 10. kliku
+            } else if (pocetKm > 10) {
+                pocitadloVysledok.textContent = "Už došiel benzín! Najazdených celkovo: " + pocetKm + " km.";
+            } else {
+                pocitadloVysledok.textContent = "Aktuálne najazdené: " + pocetKm + " km.";
             }
-
-            else if (objem == 70) {
-                document.getElementById("vysledok").innerHTML =
-                "To už je poriadne upravená Jawa!";
-            }
-
-            else if (objem == "") {
-                document.getElementById("vysledok").innerHTML =
-                "Najprv zadaj objem motora!";
-            }
-
-            else if (objem < 50) {
-                document.getElementById("vysledok").innerHTML =
-                "Kup si radšej bicykel✌️";
-            }
-
-            else {
-                document.getElementById("vysledok").innerHTML =
-                "Zaujímavý objem motora! Máš špeciálne upravenú Jawu.";
-            }
-
-        }
-
+        });
     </script>
 
 </body>
 </html>
-
