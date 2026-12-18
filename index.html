@@ -92,7 +92,6 @@
 
         <p id="vysledok"></p>
 
-        <!-- Nová klikačka / počítadlo na motorkárske kilometre -->
         <h2 style="margin-top: 30px;">Testovacia jazda</h2>
         <button id="klikacieTlacidlo">Pridať kilometer 🏍️</button>
         <p id="pocitadloVysledok" style="margin-top: 10px; font-weight: bold;"></p>
@@ -103,7 +102,7 @@
          alt="Jawa 50 Pionier">
 
     <script>
-        // Pôvodný skript na overenie objemu
+        
         const tlacidlo = document.querySelector("#mojeTlacidlo");
         const box = document.querySelector("#mojBox");
         const nadpis = document.querySelector("#nadpis");
@@ -132,13 +131,13 @@
             nadpis.textContent = "Jawa 50 Pionier - Overenie objemu";
         });
 
-        // Nový skript: Klikačka, ktorá počíta a rozhoduje
+       
         let pocetKm = 0;
         const klikTlacidlo = document.querySelector("#klikacieTlacidlo");
         const pocitadloVysledok = document.querySelector("#pocitadloVysledok");
 
         klikTlacidlo.addEventListener("click", function() {
-            pocetKm++; // pripočíta 1 kilometer
+            pocetKm++; 
 
             if (pocetKm === 1) {
                 pocitadloVysledok.textContent = "Prešiel si 1 km. Motor sa zohrieva!";
